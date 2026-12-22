@@ -1,0 +1,104 @@
+---
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/fraunces/600-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@/styles/global.css';
+
+import { EXTERNAL_LINKS, SITE_CONFIG } from '@/data/siteConfig';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE_CONFIG.seo.title,
+  description = SITE_CONFIG.seo.description,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.seo.siteUrl).toString();
+
+/**
+ * Verified public LocalBusiness / FoodEstablishment structured data only.
+ */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: SITE_CONFIG.brandName,
+  description: SITE_CONFIG.seo.description,
+  url: SITE_CONFIG.seo.siteUrl,
+  telephone: `+${SITE_CONFIG.contact.whatsappNumber}`,
+  foundingDate: String(SITE_CONFIG.foundedYear),
+  servesCuisine: 'Javanese Traditional Culinary',
+  priceRange: 'Rp',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE_CONFIG.location.addressLine,
+    addressLocality: 'Tawangmangu',
+    addressRegion: 'Jawa Tengah',
+    addressCountry: 'ID',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '07:00',
+      closes: '19:00',
+    },
+  ],
+  sameAs: [EXTERNAL_LINKS.instagram, EXTERNAL_LINKS.youtube],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FAF6F0" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE_CONFIG.seo.locale} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Structured Data (non-executable JSON-LD, escaped against </script> breakout) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </head>
+  <body class="min-h-screen bg-cream text-espresso antialiased selection:bg-turmeric/40 selection:text-espresso">
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[10px] focus:bg-espresso focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream"
+    >
+      Langsung ke konten utama
+    </a>
+    <slot />
+  </body>
+</html>

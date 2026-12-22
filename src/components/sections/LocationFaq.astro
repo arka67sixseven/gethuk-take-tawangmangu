@@ -1,0 +1,104 @@
+---
+import { Clock, ExternalLink, MapPin, MessageCircle } from 'lucide-react';
+import { EXTERNAL_LINKS, SITE_CONFIG } from '@/data/siteConfig';
+import ArtisanMedia from '@/components/ui/ArtisanMedia.astro';
+import { FaqAccordion } from '@/components/interactive/FaqAccordion';
+---
+
+<section id="lokasi" class="border-t border-hairline bg-sand py-10 md:py-16 lg:py-24">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-start gap-7 md:gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: FAQ Accordion -->
+      <div class="lg:col-span-6">
+        <p class="text-[11px] font-bold tracking-[0.12em] text-amber-cta uppercase md:text-xs">
+          Pertanyaan Umum (FAQ)
+        </p>
+        <h2 class="mt-1.5 font-display text-2xl font-semibold leading-tight text-espresso sm:text-3xl md:mt-2 md:text-4xl">
+          Informasi Penting Sebelum Memesan &amp; Berkunjung
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-bark md:mt-3 md:text-base">
+          Jawaban singkat seputar daya tahan oleh-oleh, cara penyajian kemasan frozen, pengiriman luar kota, dan jadwal outing class sekolah.
+        </p>
+
+        <div class="mt-5 md:mt-7">
+          <FaqAccordion client:visible />
+        </div>
+      </div>
+
+      <!-- Right: Verified Tawangmangu Outlet Card + Local Vector Map -->
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl border border-hairline bg-paper shadow-artisan-card">
+          <div class="p-2 pb-0 md:p-2.5 md:pb-0">
+            <ArtisanMedia slotId="location-map" class="rounded-xl" />
+          </div>
+
+          <div class="p-4 md:p-6">
+            <p class="text-[11px] font-bold tracking-[0.12em] text-lawu uppercase md:text-xs">
+              Kunjungi Gerai Resmi
+            </p>
+            <h3 class="mt-1 font-display text-xl font-semibold text-espresso md:text-2xl">
+              {SITE_CONFIG.brandName}
+            </h3>
+
+            <dl class="mt-3.5 space-y-3 border-y border-hairline py-3.5 md:mt-5 md:space-y-4 md:py-5">
+              <div class="flex items-start gap-2.5 md:gap-3">
+                <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-cta md:h-5 md:w-5" strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <dt class="text-[11px] font-bold tracking-wider text-bark uppercase md:text-xs">Alamat Gerai</dt>
+                  <dd class="mt-0.5 text-xs font-medium text-espresso md:text-sm">
+                    {SITE_CONFIG.location.addressLine}<br />
+                    {SITE_CONFIG.location.regionLine}
+                  </dd>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 md:block md:space-y-4">
+                <div class="flex items-start gap-2 md:gap-3">
+                  <Clock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-lawu md:h-5 md:w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <dt class="text-[11px] font-bold tracking-wider text-bark uppercase md:text-xs">Jam Operasional</dt>
+                    <dd class="mt-0.5 font-mono text-xs font-medium text-espresso tabular-nums md:text-sm">
+                      {SITE_CONFIG.location.hoursDisplay}
+                    </dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2 md:gap-3">
+                  <MessageCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-lawu md:h-5 md:w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <dt class="text-[11px] font-bold tracking-wider text-bark uppercase md:text-xs">WhatsApp Resmi</dt>
+                    <dd class="mt-0.5 font-mono text-xs font-medium text-espresso tabular-nums md:text-sm">
+                      {SITE_CONFIG.contact.whatsappDisplay}
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </dl>
+
+            <div class="mt-4 grid grid-cols-2 gap-2 md:mt-5 md:flex md:flex-row md:gap-2.5">
+              <a
+                href={EXTERNAL_LINKS.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-amber-cta px-3 py-2 text-xs font-semibold text-white hover:bg-amber-hover md:gap-2 md:px-4 md:py-2.5 md:text-sm"
+              >
+                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span class="md:hidden">Google Maps</span>
+                <span class="hidden md:inline">Buka di Google Maps</span>
+              </a>
+              <a
+                href={EXTERNAL_LINKS.whatsappBase}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-lawu px-3 py-2 text-xs font-semibold text-white hover:bg-lawu-hover md:gap-2 md:px-4 md:py-2.5 md:text-sm"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span>Chat WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

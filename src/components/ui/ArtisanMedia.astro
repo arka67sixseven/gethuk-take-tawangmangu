@@ -1,0 +1,28 @@
+---
+import type { MediaSlotId } from '@/data/media';
+import { ArtisanMediaReact } from './ArtisanMediaReact';
+
+interface Props {
+  slotId: MediaSlotId;
+  class?: string;
+  priority?: boolean;
+  compactBadge?: boolean;
+  enableHoverZoom?: boolean;
+}
+
+const {
+  slotId,
+  class: className = '',
+  priority = false,
+  compactBadge = false,
+  enableHoverZoom = false,
+} = Astro.props;
+---
+
+<ArtisanMediaReact
+  slotId={slotId}
+  className={className}
+  priority={priority}
+  compactBadge={compactBadge}
+  enableHoverZoom={enableHoverZoom}
+/>

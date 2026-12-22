@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Gethuk Take Tawangmangu">
+  <rect width="64" height="64" rx="14" fill="#231812"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#E6A520" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M12 46L26 26L34 36L42 22L52 46H12Z" fill="#264D36"/>
+  <circle cx="43" cy="18" r="5" fill="#E6A520"/>
+  <path d="M16 46H48" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 51H42" stroke="#D95D16" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

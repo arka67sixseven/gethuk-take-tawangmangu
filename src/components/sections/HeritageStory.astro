@@ -1,0 +1,87 @@
+---
+import { CRAFT_STEPS, HERITAGE_STORY } from '@/data/story';
+import ArtisanMedia from '@/components/ui/ArtisanMedia.astro';
+---
+
+<section id="kisah" class="border-t border-hairline bg-sand py-10 md:py-16 lg:py-24">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <!-- Founder Heritage Narrative -->
+    <div class="grid grid-cols-1 items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-hairline bg-paper p-2 shadow-artisan-card md:p-2.5">
+          <ArtisanMedia slotId={HERITAGE_STORY.foundersMediaId} class="rounded-xl" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="text-[11px] font-bold tracking-[0.12em] text-amber-cta uppercase md:text-xs">
+          {HERITAGE_STORY.eyebrow}
+        </p>
+        <h2 class="mt-1.5 font-display text-2xl font-semibold leading-tight text-espresso sm:text-3xl md:mt-2.5 md:text-4xl">
+          {HERITAGE_STORY.headline}
+        </h2>
+        <p class="mt-3 text-sm font-medium leading-relaxed text-espresso md:mt-4 md:text-lg">
+          {HERITAGE_STORY.lead}
+        </p>
+
+        <div class="mt-3 space-y-2.5 text-sm leading-relaxed text-bark md:mt-4 md:space-y-3.5 md:text-base">
+          {HERITAGE_STORY.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <dl class="mt-5 grid grid-cols-3 gap-2 md:mt-7 md:gap-3">
+          {HERITAGE_STORY.highlights.map((item) => (
+            <div class="rounded-xl border border-hairline bg-paper px-2.5 py-2.5 md:px-4 md:py-3">
+              <dt class="text-[10px] font-bold tracking-wider text-bark uppercase md:text-[11px]">
+                {item.label}
+              </dt>
+              <dd class="mt-0.5 font-display text-xs font-semibold leading-snug text-espresso sm:text-sm md:mt-1 md:text-lg">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <!-- Genuine 4-Step Culinary Sequence (horizontal snap-scroll on mobile, grid on md+) -->
+    <div class="mt-10 border-t border-hairline pt-8 md:mt-16 md:pt-14 lg:mt-20">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold tracking-[0.12em] text-lawu uppercase md:text-xs">
+            Proses Dapur Tradisional
+          </p>
+          <h3 class="mt-1.5 font-display text-xl font-semibold text-espresso sm:text-2xl md:mt-2 md:text-3xl">
+            Empat Tahap Menjaga Keaslian Rasa di Setiap Potongan
+          </h3>
+        </div>
+        <p aria-hidden="true" class="font-mono text-[11px] font-medium text-bark md:hidden">
+          Geser untuk melihat →
+        </p>
+      </div>
+
+      <ol class="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
+        {CRAFT_STEPS.map((step) => (
+          <li class="flex w-[76vw] max-w-[272px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-artisan-card md:w-auto md:max-w-none">
+            <ArtisanMedia slotId={step.mediaId} compactBadge={true} />
+            <div class="flex flex-1 flex-col p-3.5 md:p-5">
+              <span class="inline-flex w-fit items-center rounded-md bg-espresso px-2 py-0.5 font-mono text-[11px] font-semibold text-turmeric md:text-xs">
+                Tahap {step.stepNumber}
+              </span>
+              <h4 class="mt-2.5 font-display text-base font-semibold text-espresso md:mt-3 md:text-lg">
+                {step.title}
+              </h4>
+              <p class="mt-1 text-xs font-semibold text-amber-cta">
+                {step.subtitle}
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-bark md:mt-2 md:text-sm">
+                {step.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+{
+  "name": "gethuk-take-tawangmangu",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UMKM landing page for Gethuk Take Tawangmangu (VibeIT Informatics Expo UII 2026)",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:lan": "astro dev --host 0.0.0.0 --port 4321",
+    "build": "astro build && node scripts/sync-csp-hashes.mjs",
+    "preview": "astro preview",
+    "preview:lan": "astro preview --host 0.0.0.0 --port 4321",
+    "check": "astro check",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@nanostores/react": "^1.0.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.0.0",
+    "lucide-react": "^1.94.0",
+    "nanostores": "^1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,343 @@
+export type MediaAspectRatio = '16/10' | '16/9' | '4/3';
+export type MediaPalette = 'amber' | 'lawu' | 'turmeric' | 'espresso' | 'sand';
+export type MediaMotif =
+  | 'platter'
+  | 'crispy'
+  | 'frozen'
+  | 'snack'
+  | 'harvest'
+  | 'steaming'
+  | 'pounding'
+  | 'founders'
+  | 'box'
+  | 'edu-field'
+  | 'edu-kitchen'
+  | 'edu-group'
+  | 'map';
+
+export interface MediaSlot {
+  readonly id: MediaSlotId;
+  readonly section: string;
+  readonly aspectRatio: MediaAspectRatio;
+  readonly slotBadge: string;
+  readonly visualTitle: string;
+  readonly captionHint: string;
+  readonly alt: string;
+  readonly palette: MediaPalette;
+  readonly motif: MediaMotif;
+  /**
+   * Swap to a real local optimized image (e.g. '/images/hero-main.webp')
+   * once UI/UX is approved and photography is placed in public/images/.
+   */
+  readonly src?: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+export const MEDIA_SLOTS = {
+  'hero-main': {
+    id: 'hero-main',
+    section: 'Hero',
+    aspectRatio: '16/10',
+    slotBadge: 'hero-main · 16:10',
+    visualTitle: 'Sajian Hangat Gethuk Take Lereng Lawu',
+    captionHint: 'Foto utama aneka varian Gethuk Take di atas nampan anyaman bambu dengan pencahayaan pagi Tawangmangu',
+    alt: 'Sajian utama Gethuk Take Tawangmangu hangat di atas nampan tradisional',
+    palette: 'amber',
+    motif: 'platter',
+    width: 1600,
+    height: 1000,
+  },
+  'prod-original': {
+    id: 'prod-original',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-original · 4:3',
+    visualTitle: 'Gethuk Take Original',
+    captionHint: 'Close-up tekstur pulen Singkong Jalak Towo lembut dengan taburan kelapa parut segar',
+    alt: 'Gethuk Take Tawangmangu varian Original',
+    palette: 'sand',
+    motif: 'platter',
+    width: 800,
+    height: 600,
+  },
+  'prod-jahe': {
+    id: 'prod-jahe',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-jahe · 4:3',
+    visualTitle: 'Gethuk Take Jahe Hangat',
+    captionHint: 'Potongan gethuk rasa jahe tradisional dengan aksen irisan rimpang jahe segar',
+    alt: 'Gethuk Take Tawangmangu varian Jahe',
+    palette: 'turmeric',
+    motif: 'platter',
+    width: 800,
+    height: 600,
+  },
+  'prod-gula-merah': {
+    id: 'prod-gula-merah',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-gula-merah · 4:3',
+    visualTitle: 'Gethuk Take Gula Merah',
+    captionHint: 'Gethuk bernuansa cokelat karamel gula jawa asli yang legit dan harum',
+    alt: 'Gethuk Take Tawangmangu varian Gula Merah',
+    palette: 'espresso',
+    motif: 'platter',
+    width: 800,
+    height: 600,
+  },
+  'prod-nangka': {
+    id: 'prod-nangka',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-nangka · 4:3',
+    visualTitle: 'Gethuk Take Nangka',
+    captionHint: 'Adonan gethuk lembut bertabur potongan nangka matang keemasan yang harum',
+    alt: 'Gethuk Take Tawangmangu varian Nangka',
+    palette: 'turmeric',
+    motif: 'platter',
+    width: 800,
+    height: 600,
+  },
+  'prod-durian': {
+    id: 'prod-durian',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-durian · 4:3',
+    visualTitle: 'Gethuk Take Durian',
+    captionHint: 'Gethuk creamy dengan daging buah durian pilihan beraroma khas',
+    alt: 'Gethuk Take Tawangmangu varian Durian',
+    palette: 'amber',
+    motif: 'platter',
+    width: 800,
+    height: 600,
+  },
+  'prod-keju': {
+    id: 'prod-keju',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-keju · 4:3',
+    visualTitle: 'Gethuk Take Keju',
+    captionHint: 'Gethuk hangat dengan parutan keju cheddar gurih melimpah',
+    alt: 'Gethuk Take Tawangmangu varian Keju',
+    palette: 'turmeric',
+    motif: 'crispy',
+    width: 800,
+    height: 600,
+  },
+  'prod-keju-melt': {
+    id: 'prod-keju-melt',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-keju-melt · 4:3',
+    visualTitle: 'Gethuk Crispy Keju Melt',
+    captionHint: 'Gethuk goreng balut tepung renyah keemasan dibelah memperlihatkan lelehan keju hangat',
+    alt: 'Gethuk Take Tawangmangu varian Keju Melt Crispy dan Frozen',
+    palette: 'amber',
+    motif: 'crispy',
+    width: 800,
+    height: 600,
+  },
+  'prod-cokelat-kacang': {
+    id: 'prod-cokelat-kacang',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-cokelat-kacang · 4:3',
+    visualTitle: 'Gethuk Take Cokelat Kacang',
+    captionHint: 'Paduan cokelat pekat dan taburan kacang sangrai renyah di atas gethuk pulen',
+    alt: 'Gethuk Take Tawangmangu varian Cokelat Kacang',
+    palette: 'espresso',
+    motif: 'crispy',
+    width: 800,
+    height: 600,
+  },
+  'prod-cokelat-lumer': {
+    id: 'prod-cokelat-lumer',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-cokelat-lumer · 4:3',
+    visualTitle: 'Gethuk Frozen Cokelat Lumer',
+    captionHint: 'Gethuk renyah dengan isian cokelat lumer hangat yang juga tersedia dalam kemasan vakum frozen',
+    alt: 'Gethuk Take Tawangmangu varian Cokelat Lumer Crispy dan Frozen',
+    palette: 'espresso',
+    motif: 'frozen',
+    width: 800,
+    height: 600,
+  },
+  'prod-cothot': {
+    id: 'prod-cothot',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-cothot · 4:3',
+    visualTitle: 'Cothot Tawangmangu',
+    captionHint: 'Camilan singkong goreng khas pegunungan berisi gula jawa cair hangat',
+    alt: 'Cothot khas Tawangmangu buatan Gethuk Take',
+    palette: 'amber',
+    motif: 'snack',
+    width: 800,
+    height: 600,
+  },
+  'prod-timus-ubi': {
+    id: 'prod-timus-ubi',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-timus-ubi · 4:3',
+    visualTitle: 'Timus Ubi Lembut',
+    captionHint: 'Olahan ubi pegunungan digoreng keemasan dengan tekstur lembut legit di dalam',
+    alt: 'Timus Ubi khas Tawangmangu buatan Gethuk Take',
+    palette: 'turmeric',
+    motif: 'snack',
+    width: 800,
+    height: 600,
+  },
+  'prod-pisang-pasir': {
+    id: 'prod-pisang-pasir',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-pisang-pasir · 4:3',
+    visualTitle: 'Pisang Pasir Renyah',
+    captionHint: 'Pisang pilihan berbalut tepung roti renyah keemasan untuk teman minum teh',
+    alt: 'Pisang Pasir buatan Gethuk Take Tawangmangu',
+    palette: 'sand',
+    motif: 'snack',
+    width: 800,
+    height: 600,
+  },
+  'prod-pisang-crispy': {
+    id: 'prod-pisang-crispy',
+    section: 'Katalog Produk',
+    aspectRatio: '4/3',
+    slotBadge: 'prod-pisang-crispy · 4:3',
+    visualTitle: 'Pisang Crispy Gurih',
+    captionHint: 'Irisan pisang manis digoreng tipis renyah dengan aroma hangat menggugah selera',
+    alt: 'Pisang Crispy buatan Gethuk Take Tawangmangu',
+    palette: 'amber',
+    motif: 'snack',
+    width: 800,
+    height: 600,
+  },
+  'story-founders': {
+    id: 'story-founders',
+    section: 'Kisah Kami',
+    aspectRatio: '4/3',
+    slotBadge: 'story-founders · 4:3',
+    visualTitle: 'Pendiri Gethuk Take (Sejak 2016)',
+    captionHint: 'Potret hangat Edy Susanto (Edy Blangkon) & Tri Suharsi di dapur produksi Tawangmangu',
+    alt: 'Pendiri Gethuk Take Tawangmangu, Edy Susanto dan Tri Suharsi',
+    palette: 'espresso',
+    motif: 'founders',
+    width: 1000,
+    height: 750,
+  },
+  'craft-harvest': {
+    id: 'craft-harvest',
+    section: 'Proses Tradisional',
+    aspectRatio: '4/3',
+    slotBadge: 'craft-harvest · 4:3',
+    visualTitle: '01 · Singkong Jalak Towo Lawu',
+    captionHint: 'Panen singkong Jalak Towo segar dari tanah vulkanik subur lereng Gunung Lawu',
+    alt: 'Panen Singkong Jalak Towo segar di lereng Gunung Lawu',
+    palette: 'lawu',
+    motif: 'harvest',
+    width: 800,
+    height: 600,
+  },
+  'craft-steaming': {
+    id: 'craft-steaming',
+    section: 'Proses Tradisional',
+    aspectRatio: '4/3',
+    slotBadge: 'craft-steaming · 4:3',
+    visualTitle: '02 · Dikukus di Atas Kayu Bakar',
+    captionHint: 'Singkong pilihan dikukus dalam dandang tradisional di atas tungku kayu bakar beraroma khas',
+    alt: 'Proses pengukusan singkong menggunakan tungku kayu bakar tradisional',
+    palette: 'amber',
+    motif: 'steaming',
+    width: 800,
+    height: 600,
+  },
+  'craft-pounding': {
+    id: 'craft-pounding',
+    section: 'Proses Tradisional',
+    aspectRatio: '4/3',
+    slotBadge: 'craft-pounding · 4:3',
+    visualTitle: '03 · Tumbuk Manual Warisan Buyut',
+    captionHint: 'Proses menumbuk gethuk secara manual untuk mendapatkan tekstur pulen yang khas',
+    alt: 'Proses tumbuk manual gethuk tradisional warisan keluarga',
+    palette: 'turmeric',
+    motif: 'pounding',
+    width: 800,
+    height: 600,
+  },
+  'packaging-box': {
+    id: 'packaging-box',
+    section: 'Kemasan & Legalitas',
+    aspectRatio: '16/10',
+    slotBadge: 'packaging-box · 16:10',
+    visualTitle: 'Kemasan Dus Resmi & Vakum Frozen',
+    captionHint: 'Kemasan dus oranye-emas Gethuk Take berlogo BPOM RI MD & P-IRT serta kemasan vakum beku luar kota',
+    alt: 'Kemasan dus resmi Gethuk Take Tawangmangu dengan label BPOM RI MD dan P-IRT',
+    palette: 'amber',
+    motif: 'box',
+    width: 1200,
+    height: 750,
+  },
+  'edu-harvest': {
+    id: 'edu-harvest',
+    section: 'Wisata Edukasi',
+    aspectRatio: '4/3',
+    slotBadge: 'edu-harvest · 4:3',
+    visualTitle: 'Mengenal Kebun Singkong Lawu',
+    captionHint: 'Siswa TK/SD belajar langsung mengenal tanaman singkong di udara sejuk Tawangmangu',
+    alt: 'Peserta wisata edukasi mengenal tanaman singkong di kebun Tawangmangu',
+    palette: 'lawu',
+    motif: 'edu-field',
+    width: 800,
+    height: 600,
+  },
+  'edu-making': {
+    id: 'edu-making',
+    section: 'Wisata Edukasi',
+    aspectRatio: '4/3',
+    slotBadge: 'edu-making · 4:3',
+    visualTitle: 'Praktik Membuat Gethuk Tradisional',
+    captionHint: 'Anak-anak mencoba menumbuk dan membentuk gethuk hangat dipandu tim Gethuk Take',
+    alt: 'Siswa mempraktikkan pembuatan gethuk tradisional bersama pemandu',
+    palette: 'turmeric',
+    motif: 'edu-kitchen',
+    width: 800,
+    height: 600,
+  },
+  'edu-group': {
+    id: 'edu-group',
+    section: 'Wisata Edukasi',
+    aspectRatio: '4/3',
+    slotBadge: 'edu-group · 4:3',
+    visualTitle: 'Keseruan Rombongan Outing Class',
+    captionHint: 'Foto bersama rombongan sekolah membawa pulang oleh-oleh hasil karya sendiri',
+    alt: 'Rombongan siswa outing class berfoto bersama membawa oleh-oleh Gethuk Take',
+    palette: 'amber',
+    motif: 'edu-group',
+    width: 800,
+    height: 600,
+  },
+  'location-map': {
+    id: 'location-map',
+    section: 'Lokasi Gerai',
+    aspectRatio: '16/9',
+    slotBadge: 'location-map · 16:9',
+    visualTitle: 'Peta Ilustrasi Gerai Ngunut, Tawangmangu',
+    captionHint: 'Peta lokal ilustratif menuju Ngunut RT 04/06, Tawangmangu tanpa iframe pelacak pihak ketiga',
+    alt: 'Ilustrasi peta lokasi gerai Gethuk Take di Ngunut RT 04/06, Tawangmangu, Karanganyar',
+    palette: 'lawu',
+    motif: 'map',
+    width: 1200,
+    height: 675,
+  },
+} as const satisfies Record<string, Omit<MediaSlot, 'id'> & { id: string }>;
+
+export type MediaSlotId = keyof typeof MEDIA_SLOTS;
+
+export function getMediaSlot(id: MediaSlotId): MediaSlot {
+  return MEDIA_SLOTS[id];
+}

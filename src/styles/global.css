@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-sand: #F3EAE0;
+  --color-paper: #FFFDF9;
+  --color-espresso: #231812;
+  --color-bark: #59483F;
+  --color-linen: #D7C8BA;
+  --color-amber: #D95D16;
+  --color-amber-cta: #B5480B;
+  --color-amber-hover: #9C3C08;
+  --color-turmeric: #E6A520;
+  --color-turmeric-deep: #8A5A00;
+  --color-lawu: #264D36;
+  --color-lawu-hover: #1B3827;
+  --color-hairline: #D6C7B8;
+  --color-control: #8C7B6D;
+  --color-crimson: #B42318;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-artisan: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lawu);
+    outline-offset: 2px;
+  }
+}
+
+/* Warm roasted-espresso shadows & compositor-only hover elevation */
+.shadow-artisan-card {
+  box-shadow:
+    0 1px 2px rgba(35, 24, 18, 0.06),
+    0 8px 24px -12px rgba(35, 24, 18, 0.11);
+}
+
+.shadow-artisan-drawer {
+  box-shadow: 0 24px 64px -16px rgba(35, 24, 18, 0.3);
+}
+
+.artisan-card-hover {
+  position: relative;
+  transition:
+    transform 240ms var(--ease-artisan),
+    border-color 180ms var(--ease-snappy);
+}
+
+.artisan-card-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 18px 36px -16px rgba(35, 24, 18, 0.2);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-artisan);
+  pointer-events: none;
+}
+
+.artisan-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.artisan-card-hover:hover::after {
+  opacity: 1;
+}
+
+/* Press micro-interaction */
+.btn-press {
+  transition:
+    transform 120ms var(--ease-snappy),
+    background-color 160ms var(--ease-snappy),
+    border-color 160ms var(--ease-snappy),
+    color 160ms var(--ease-snappy);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Focus ring override for dark espresso surfaces */
+.dark-surface :focus-visible {
+  outline-color: var(--color-turmeric);
+}
+
+/* Locked aspect ratios for Dummy Media Layer (CLS = 0, zero inline styles) */
+.media-ratio-16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+.media-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.media-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+/* Art-directed dummy media palette treatments */
+.media-palette-amber {
+  background-color: #f0dcc9;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(230, 165, 32, 0.28), transparent 55%),
+    radial-gradient(circle at 14% 86%, rgba(217, 93, 22, 0.2), transparent 52%),
+    linear-gradient(145deg, #f8ecde 0%, #edd5bd 100%);
+}
+
+.media-palette-lawu {
+  background-color: #e4ece5;
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(230, 165, 32, 0.16), transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(38, 77, 54, 0.2), transparent 58%),
+    linear-gradient(145deg, #eef3ee 0%, #dce7de 100%);
+}
+
+.media-palette-turmeric {
+  background-color: #f4e6c8;
+  background-image:
+    radial-gradient(circle at 76% 24%, rgba(230, 165, 32, 0.32), transparent 52%),
+    radial-gradient(circle at 18% 85%, rgba(217, 93, 22, 0.16), transparent 50%),
+    linear-gradient(145deg, #faf1dd 0%, #eed8ad 100%);
+}
+
+.media-palette-espresso {
+  background-color: #31231b;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(230, 165, 32, 0.2), transparent 50%),
+    radial-gradient(circle at 16% 84%, rgba(217, 93, 22, 0.22), transparent 52%),
+    linear-gradient(145deg, #3a291f 0%, #231812 100%);
+}
+
+.media-palette-sand {
+  background-color: #efe5d8;
+  background-image:
+    radial-gradient(circle at 80% 22%, rgba(217, 93, 22, 0.14), transparent 52%),
+    radial-gradient(circle at 20% 82%, rgba(38, 77, 54, 0.12), transparent 52%),
+    linear-gradient(145deg, #f9f3ea 0%, #eadccc 100%);
+}
+
+/* Smooth GPU-composited image zoom on card hover (disabled in reduced motion) */
+.artisan-media-zoom {
+  transition: transform 350ms var(--ease-artisan);
+}
+
+.group:hover .artisan-media-zoom {
+  transform: scale(1.03);
+}
+
+/* Smooth accordion grid transition (60fps-animation pattern) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-artisan);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Overlay animations (compositor-only) */
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDrawer {
+  from {
+    opacity: 0.7;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleInModal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-backdrop {
+  animation: fadeInBackdrop 180ms var(--ease-snappy) both;
+}
+
+.animate-drawer {
+  animation: slideInDrawer 260ms var(--ease-artisan) both;
+}
+
+.animate-modal {
+  animation: scaleInModal 200ms var(--ease-artisan) both;
+}
+
+.animate-toast {
+  animation: toastPop 200ms var(--ease-artisan) both;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 420ms var(--ease-artisan) both;
+}
+
+/* Tabular figures for IDR prices, hours & counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean mobile horizontal snap-scroll strips without visible scrollbar chrome */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tiered prefers-reduced-motion degradation (WCAG 2.3.3 / C39) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Tier 1: strip scale/translate displacement */
+  .group:hover .artisan-media-zoom,
+  .artisan-card-hover:hover,
+  .btn-press:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  /* Tier 2: soften modal/drawer/toast to crisp short opacity fade */
+  .animate-backdrop,
+  .animate-drawer,
+  .animate-modal,
+  .animate-toast,
+  .animate-hero-reveal {
+    animation: fadeInBackdrop 150ms ease both !important;
+  }
+
+  /* Tier 3: preserve color & focus feedback transitions */
+  .btn-press,
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition-property: background-color, border-color, color, opacity !important;
+    transition-duration: 140ms !important;
+  }
+}
