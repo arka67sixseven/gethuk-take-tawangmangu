@@ -1,6 +1,7 @@
 ---
 import { MessageCircle } from 'lucide-react';
 import { EXTERNAL_LINKS, NAV_LINKS, SITE_CONFIG } from '@/data/siteConfig';
+import BrandMark from '@/components/ui/BrandMark.astro';
 import BrandSocialIcon from '@/components/ui/BrandSocialIcon.astro';
 ---
 
@@ -10,16 +11,7 @@ import BrandSocialIcon from '@/components/ui/BrandSocialIcon.astro';
       <!-- Brand Summary -->
       <div class="md:col-span-5">
         <div class="flex items-center gap-3">
-          <svg
-            viewBox="0 0 40 40"
-            fill="none"
-            aria-hidden="true"
-            class="h-9 w-9 shrink-0 md:h-10 md:w-10"
-          >
-            <rect width="40" height="40" rx="10" fill="#264D36" />
-            <path d="M8 29L16.5 16.5L21.5 22.5L26.5 14L32 29H8Z" fill="#FAF6F0" fill-opacity="0.9" />
-            <circle cx="27" cy="11.5" r="3" fill="#E6A520" />
-          </svg>
+          <BrandMark class="h-9 w-9 rounded-xl ring-1 ring-[#E6A520]/45 md:h-10 md:w-10" />
           <div>
             <p class="font-display text-base font-bold text-cream md:text-lg">{SITE_CONFIG.brandName}</p>
             <p class="font-mono text-[11px] text-turmeric md:text-xs">{SITE_CONFIG.tagline}</p>

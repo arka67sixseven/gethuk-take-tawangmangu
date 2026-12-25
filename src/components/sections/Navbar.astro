@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { EXTERNAL_LINKS, NAV_LINKS, SITE_CONFIG } from '@/data/siteConfig';
 import { CartTrigger } from '@/components/interactive/CartTrigger';
 import { NavbarMobileMenu } from '@/components/interactive/NavbarMobileMenu';
+import BrandMark from '@/components/ui/BrandMark.astro';
 ---
 
 <header class="sticky top-0 z-30 border-b border-hairline/90 bg-cream/95 backdrop-blur-sm">
@@ -12,18 +13,7 @@ import { NavbarMobileMenu } from '@/components/interactive/NavbarMobileMenu';
       href="#beranda"
       class="group flex min-h-11 items-center gap-2.5 rounded-[10px] pr-1 md:gap-3 md:pr-2"
     >
-      <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        aria-hidden="true"
-        class="h-8.5 w-8.5 shrink-0 md:h-10 md:w-10"
-      >
-        <rect width="40" height="40" rx="10" fill="#231812" />
-        <rect x="2.5" y="2.5" width="35" height="35" rx="7.5" stroke="#E6A520" stroke-opacity="0.35" />
-        <path d="M8 29L16.5 16.5L21.5 22.5L26.5 14L32 29H8Z" fill="#264D36" />
-        <circle cx="27" cy="11.5" r="3" fill="#E6A520" />
-        <path d="M12 32.5H28" stroke="#D95D16" stroke-width="2" stroke-linecap="round" />
-      </svg>
+      <BrandMark class="h-8.5 w-8.5 rounded-xl shadow-sm md:h-10 md:w-10" />
       <span>
         <span class="block font-display text-base font-bold leading-tight text-espresso group-hover:text-amber-cta md:text-lg">
           {SITE_CONFIG.shortName}
