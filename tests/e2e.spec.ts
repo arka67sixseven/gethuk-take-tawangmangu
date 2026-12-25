@@ -310,4 +310,48 @@ test.describe('Gethuk Take Tawangmangu — E2E, Responsive, Security & A11y', ()
 
     expect(failedResponses).toEqual([]);
   });
+
+  for (const viewport of [
+    { name: 'mobile-375', width: 375, height: 812 },
+    { name: 'desktop-1024', width: 1024, height: 900 },
+    { name: 'desktop-1280', width: 1280, height: 900 },
+    { name: 'desktop-1440', width: 1440, height: 900 },
+  ]) {
+    test(`official social card CTAs stay strictly inside parent card bounds at ${viewport.name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+
+      const ulasanSection = page.locator('#ulasan');
+      await ulasanSection.scrollIntoViewIfNeeded();
+
+      for (const ctaName of ['Kunjungi Instagram Resmi', 'Tonton di YouTube Resmi']) {
+        const cta = ulasanSection.getByRole('link', { name: ctaName });
+        await cta.scrollIntoViewIfNeeded();
+        await expect(cta).toBeVisible();
+
+        const bounds = await cta.evaluate((el) => {
+          const card = el.closest('article');
+          if (!card) return null;
+          const buttonRect = el.getBoundingClientRect();
+          const cardRect = card.getBoundingClientRect();
+          return {
+            buttonLeft: buttonRect.left,
+            buttonRight: buttonRect.right,
+            buttonBottom: buttonRect.bottom,
+            cardLeft: cardRect.left,
+            cardRight: cardRect.right,
+            cardBottom: cardRect.bottom,
+          };
+        });
+
+        expect(bounds).not.toBeNull();
+        expect(bounds!.buttonLeft).toBeGreaterThanOrEqual(bounds!.cardLeft - 0.5);
+        expect(bounds!.buttonRight).toBeLessThanOrEqual(bounds!.cardRight + 0.5);
+        expect(bounds!.buttonBottom).toBeLessThanOrEqual(bounds!.cardBottom + 0.5);
+      }
+    });
+  }
 });
