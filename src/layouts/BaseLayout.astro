@@ -24,6 +24,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.seo.siteUrl).toString();
+const ogImageUrl = new URL(SITE_CONFIG.seo.ogImagePath, SITE_CONFIG.seo.siteUrl).toString();
 
 /**
  * Verified public LocalBusiness / FoodEstablishment structured data only.
@@ -34,6 +35,7 @@ const jsonLd = {
   name: SITE_CONFIG.brandName,
   description: SITE_CONFIG.seo.description,
   url: SITE_CONFIG.seo.siteUrl,
+  image: ogImageUrl,
   telephone: `+${SITE_CONFIG.contact.whatsappNumber}`,
   foundingDate: String(SITE_CONFIG.foundedYear),
   servesCuisine: 'Javanese Traditional Culinary',
@@ -72,9 +74,15 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FAF6F0" />
+    <meta name="theme-color" content="#D95D16" />
     <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Complete Cross-Platform Favicon & PWA Icon Suite -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -83,11 +91,17 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1400" />
+    <meta property="og:image:height" content="875" />
+    <meta property="og:image:alt" content={SITE_CONFIG.seo.ogImageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={SITE_CONFIG.seo.ogImageAlt} />
 
     <!-- Structured Data (non-executable JSON-LD, escaped against </script> breakout) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />

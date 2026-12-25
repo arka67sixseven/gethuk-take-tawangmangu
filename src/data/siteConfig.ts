@@ -39,7 +39,9 @@ export const SITE_CONFIG = {
     description:
       'Gethuk Take Tawangmangu sejak 2016: oleh-oleh khas Lereng Gunung Lawu dari Singkong Jalak Towo, dikukus kayu bakar dan ditumbuk manual. Tersedia varian Klasik, Crispy, Frozen, serta Wisata Edukasi Outing Class sekolah.',
     locale: 'id_ID',
-    siteUrl: 'https://gethuk-take-tawangmangu.pages.dev',
+    siteUrl: 'https://gethuk-take-tawangmangu.vercel.app',
+    ogImagePath: '/images/hero-main.webp',
+    ogImageAlt: 'Sajian utama aneka varian Gethuk Take Tawangmangu hangat di atas nampan tradisional',
   },
 } as const;
 

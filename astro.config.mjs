@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://gethuk-take-tawangmangu.pages.dev',
+  site: 'https://gethuk-take-tawangmangu.vercel.app',
   output: 'static',
   build: {
     inlineStylesheets: 'never',
