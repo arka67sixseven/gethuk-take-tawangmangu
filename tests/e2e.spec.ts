@@ -240,4 +240,74 @@ test.describe('Gethuk Take Tawangmangu — E2E, Responsive, Security & A11y', ()
     await page.keyboard.press('Space');
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
   });
+
+  test('all 22 WebP images load cleanly (complete && naturalWidth > 0) with zero 4xx/5xx responses and proper loading priorities', async ({
+    page,
+  }) => {
+    const failedResponses: Array<{ url: string; status: number }> = [];
+    page.on('response', (res) => {
+      if (res.status() >= 400) {
+        failedResponses.push({ url: res.url(), status: res.status() });
+      }
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    // Scroll through the entire page so every loading="lazy" image loads
+    const totalHeight = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y <= totalHeight; y += 600) {
+      await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y);
+      await page.waitForTimeout(80);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    // Verify all 22 photographic slots are rendered (note: packaging-box appears in Craft 04 & PackagingLegality = 23 <img> nodes across 22 unique WebP files)
+    const imgAudit = await page.locator('img').evaluateAll((elements) =>
+      elements.map((el) => {
+        const img = el as HTMLImageElement;
+        return {
+          src: img.getAttribute('src') ?? '',
+          loading: img.getAttribute('loading') ?? '',
+          fetchPriority: img.getAttribute('fetchpriority') ?? '',
+          decoding: img.getAttribute('decoding') ?? '',
+          complete: img.complete,
+          naturalWidth: img.naturalWidth,
+        };
+      })
+    );
+
+    const uniqueWebpSrcs = new Set(imgAudit.map((i) => i.src));
+    expect(uniqueWebpSrcs.size).toBe(22);
+
+    for (const img of imgAudit) {
+      expect(img.src.startsWith('/images/')).toBe(true);
+      expect(img.src.endsWith('.webp')).toBe(true);
+      expect(img.complete).toBe(true);
+      expect(img.naturalWidth).toBeGreaterThan(0);
+      expect(img.decoding).toBe('async');
+
+      if (img.src === '/images/hero-main.webp') {
+        expect(img.loading).toBe('eager');
+        expect(img.fetchPriority).toBe('high');
+      } else {
+        expect(img.loading).toBe('lazy');
+        expect(img.fetchPriority).toBe('');
+      }
+    }
+
+    // Confirm location-map remains a local SVG (zero external iframe)
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await expect(
+      page.locator('[role="img"][aria-label*="peta lokasi gerai Gethuk Take"]')
+    ).toHaveCount(1);
+
+    // Confirm zero raw placeholder brackets on the live site
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toContain('[Placeholder');
+    expect(bodyText).not.toContain('(Verifikasi Dus)');
+
+    expect(failedResponses).toEqual([]);
+  });
 });

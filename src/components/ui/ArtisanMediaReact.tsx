@@ -44,6 +44,7 @@ export function ArtisanMediaReact({
           width={slot.width}
           height={slot.height}
           loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className={`h-full w-full object-cover ${enableHoverZoom ? 'artisan-media-zoom' : ''}`}
         />

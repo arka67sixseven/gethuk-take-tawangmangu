@@ -32,13 +32,13 @@ import ArtisanMedia from '@/components/ui/ArtisanMedia.astro';
             <div class="rounded-xl border border-linen/20 bg-espresso/80 px-3 py-2 md:px-3.5 md:py-2.5">
               <p class="text-[10px] font-semibold tracking-wider text-linen uppercase md:text-[11px]">Izin Edar BPOM</p>
               <p class="mt-0.5 font-mono text-[11px] font-medium text-turmeric md:text-xs">
-                {SITE_CONFIG.legality.bpomMd}
+                {SITE_CONFIG.legality.bpomMdNumber || SITE_CONFIG.legality.bpomMd}
               </p>
             </div>
             <div class="rounded-xl border border-linen/20 bg-espresso/80 px-3 py-2 md:px-3.5 md:py-2.5">
               <p class="text-[10px] font-semibold tracking-wider text-linen uppercase md:text-[11px]">Pangan Industri RT</p>
               <p class="mt-0.5 font-mono text-[11px] font-medium text-turmeric md:text-xs">
-                {SITE_CONFIG.legality.pirt}
+                {SITE_CONFIG.legality.pirtNumber || SITE_CONFIG.legality.pirt}
               </p>
             </div>
           </div>

@@ -1,7 +1,7 @@
 ---
-import { ArrowUpRight, MessageSquareQuote } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { EXTERNAL_LINKS } from '@/data/siteConfig';
-import { OFFICIAL_CHANNELS, REVIEW_SLOTS } from '@/data/testimonials';
+import { COMMUNITY_HIGHLIGHTS, OFFICIAL_CHANNELS } from '@/data/testimonials';
 import BrandSocialIcon from '@/components/ui/BrandSocialIcon.astro';
 ---
 
@@ -10,13 +10,13 @@ import BrandSocialIcon from '@/components/ui/BrandSocialIcon.astro';
     <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
         <p class="text-[11px] font-bold tracking-[0.12em] text-amber-cta uppercase md:text-xs">
-          Cerita Pelanggan &amp; Kanal Resmi
+          Keunggulan &amp; Kanal Resmi
         </p>
         <h2 class="mt-1.5 font-display text-2xl font-semibold leading-tight text-espresso sm:text-3xl md:mt-2 md:text-4xl">
           Dipercaya Wisatawan, Perantau, hingga Rombongan Sekolah
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-bark md:mt-3 md:text-base">
-          Rangkuman nilai utama yang paling dihargai pelanggan kami, beserta ruang ulasan terverifikasi yang siap diisi kutipan asli Google Maps dan Instagram resmi Gethuk Take.
+          Tiga alasan utama Gethuk Take Tawangmangu menjadi pilihan oleh-oleh dan wisata edukasi keluarga, serta akses langsung ke dokumentasi harian di kanal resmi kami.
         </p>
       </div>
       <p aria-hidden="true" class="font-mono text-[11px] font-medium text-bark md:hidden">
@@ -24,32 +24,32 @@ import BrandSocialIcon from '@/components/ui/BrandSocialIcon.astro';
       </p>
     </div>
 
-    <!-- Honest Selling Points + Clearly Labeled Review Placeholder Slots (snap-scroll on mobile) -->
+    <!-- Verified Brand Strengths & Community Highlights (snap-scroll on mobile, 3-col on md+) -->
     <div class="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-      {REVIEW_SLOTS.map((slot) => (
+      {COMMUNITY_HIGHLIGHTS.map((item) => (
         <article class="flex w-[82vw] max-w-[300px] shrink-0 snap-start flex-col rounded-2xl border border-hairline bg-paper p-4 shadow-artisan-card md:w-auto md:max-w-none md:p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber/12 text-amber-cta md:h-9 md:w-9">
-              <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <Sparkles className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span class="rounded-full border border-hairline bg-sand px-2 py-0.5 font-mono text-[10px] font-medium text-bark md:px-2.5 md:text-[11px]">
-              {slot.sourceSlot}
+              {item.audienceTag}
             </span>
           </div>
 
           <h3 class="mt-3 font-display text-lg font-semibold text-espresso md:mt-4 md:text-xl">
-            {slot.pillarTitle}
+            {item.pillarTitle}
           </h3>
           <p class="mt-1.5 text-xs leading-relaxed text-espresso md:mt-2 md:text-sm">
-            {slot.highlightFact}
+            {item.highlightFact}
           </p>
 
-          <div class="mt-3.5 flex-1 rounded-xl border border-dashed border-control/70 bg-cream/90 p-3 md:mt-5 md:p-3.5">
-            <p class="font-mono text-[10px] font-semibold text-amber-cta md:text-[11px]">
-              {slot.placeholderLabel}
+          <div class="mt-3.5 flex-1 rounded-xl border border-hairline bg-cream/90 p-3 md:mt-5 md:p-3.5">
+            <p class="font-mono text-[10px] font-semibold text-lawu uppercase md:text-[11px]">
+              {item.detailTitle}
             </p>
             <p class="mt-1 text-[11px] leading-relaxed text-bark md:mt-1.5 md:text-xs">
-              {slot.placeholderNote}
+              {item.detailNote}
             </p>
           </div>
         </article>

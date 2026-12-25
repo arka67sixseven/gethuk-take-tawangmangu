@@ -22,12 +22,15 @@ export const SITE_CONFIG = {
   /**
    * Editable legality registration numbers.
    * Retail packaging carries verified BPOM RI MD and P-IRT certifications.
-   * Replace the placeholder labels below once exact digits from the retail box are confirmed.
+   * Paste exact registration digits below once copied from the retail box;
+   * until then, clean production labels ("Terdaftar BPOM RI MD" / "Terdaftar P-IRT") are shown.
    */
   legality: {
     badgeLabel: 'Terdaftar BPOM RI MD & P-IRT',
-    bpomMd: 'BPOM RI MD (Verifikasi Dus)',
-    pirt: 'P-IRT (Verifikasi Dus)',
+    bpomMd: 'Terdaftar BPOM RI MD',
+    pirt: 'Terdaftar P-IRT',
+    bpomMdNumber: '',
+    pirtNumber: '',
     verificationNote:
       'Nomor registrasi lengkap tertera pada kemasan dus resmi Gethuk Take Tawangmangu.',
   },

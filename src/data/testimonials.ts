@@ -1,51 +1,46 @@
-export interface ReviewPlaceholderSlot {
+export interface CommunityHighlight {
   readonly id: string;
+  readonly audienceTag: string;
   readonly pillarTitle: string;
   readonly highlightFact: string;
-  readonly placeholderLabel: string;
-  readonly placeholderNote: string;
-  readonly sourceSlot: string;
-  readonly isPlaceholder: true;
+  readonly detailTitle: string;
+  readonly detailNote: string;
 }
 
 /**
- * Honest review slots: highlights real verified brand strengths paired with
- * clearly labeled placeholders ready for real Google Maps / Instagram quotes
- * once confirmed by the Gethuk Take team (no fabricated customer personas).
+ * Verified brand & community highlights tailored for live deployment:
+ * authentic UMKM strengths without fabricated personal customer quotes.
  */
-export const REVIEW_SLOTS: readonly ReviewPlaceholderSlot[] = [
+export const COMMUNITY_HIGHLIGHTS: readonly CommunityHighlight[] = [
   {
-    id: 'review-slot-oleh-oleh',
+    id: 'highlight-oleh-oleh',
+    audienceTag: 'Wisatawan Tawangmangu',
     pillarTitle: 'Oleh-Oleh Pulen Tanpa Pengawet',
     highlightFact:
-      'Diolah setiap hari dari Singkong Jalak Towo pilihan yang dikukus kayu bakar dan ditumbuk manual.',
-    placeholderLabel: '[Placeholder Kutipan Ulasan — Wisatawan Oleh-Oleh]',
-    placeholderNote:
-      'Siap diisi kutipan asli ulasan pelanggan Google Maps / Instagram mengenai tekstur pulen dan ragam rasa Gethuk Take.',
-    sourceSlot: 'Slot Ulasan Google Maps',
-    isPlaceholder: true,
+      'Diolah setiap hari dari Singkong Jalak Towo pilihan yang dikukus di atas tungku kayu bakar dan ditumbuk manual agar tekstur tetap lembut alami.',
+    detailTitle: 'Ciri Khas Rasa Lereng Lawu',
+    detailNote:
+      'Tersedia 9 varian Gethuk (Original hingga Cokelat Lumer) plus 4 camilan tradisional yang siap dibawa pulang hangat dari gerai Ngunut.',
   },
   {
-    id: 'review-slot-frozen',
-    pillarTitle: 'Aman Dikirim Luar Kota & Perantauan',
+    id: 'highlight-frozen',
+    audienceTag: 'Pengiriman Luar Kota',
+    pillarTitle: 'Aman Dikirim Nusantara hingga Hong Kong',
     highlightFact:
-      'Tersedia kemasan vakum frozen (Keju Melt, Cokelat Lumer, Klasik) yang telah menjangkau berbagai kota di Indonesia hingga Hong Kong.',
-    placeholderLabel: '[Placeholder Kutipan Ulasan — Pemesan Frozen Luar Kota]',
-    placeholderNote:
-      'Siap diisi kutipan asli testimoni pengiriman luar kota atau ulasan dari DM/komentar Instagram @gethuk_take_tawangmangu.',
-    sourceSlot: 'Slot Ulasan Instagram',
-    isPlaceholder: true,
+      'Kemasan vakum frozen untuk varian Klasik, Keju Melt, dan Cokelat Lumer menjaga cita rasa pulen maupun kerenyahan saat digoreng kembali di rumah.',
+    detailTitle: 'Praktis Disajikan Kapan Saja',
+    detailNote:
+      'Tahan hingga 30 hari di dalam freezer; cukup diamkan 10–15 menit lalu kukus atau goreng singkat sesuai panduan di setiap detail produk.',
   },
   {
-    id: 'review-slot-edukasi',
-    pillarTitle: 'Outing Class Sekolah yang Berkesan',
+    id: 'highlight-edukasi',
+    audienceTag: 'Sekolah & Komunitas',
+    pillarTitle: 'Outing Class Tawangmangu yang Berkesan',
     highlightFact:
-      'Menghadirkan pengalaman belajar langsung mengenal kebun singkong Lawu dan praktik membuat gethuk tradisional.',
-    placeholderLabel: '[Placeholder Kutipan Ulasan — Guru / Pendamping Sekolah]',
-    placeholderNote:
-      'Siap diisi kutipan asli kesan guru TK/SD atau koordinator komunitas setelah mengikuti Wisata Edukasi Gethuk Take.',
-    sourceSlot: 'Slot Ulasan Rombongan Sekolah',
-    isPlaceholder: true,
+      'Menghadirkan pengalaman belajar lapangan bagi rombongan TK, SD, SMP/SMA, hingga komunitas — mulai dari kebun singkong hingga praktik menumbuk gethuk.',
+    detailTitle: 'Belajar Pangan Lokal Secara Langsung',
+    detailNote:
+      'Peserta mencicipi gethuk hangat langsung dari dapur tradisional dan membawa pulang buah tangan khas Tawangmangu.',
   },
 ] as const;
 
@@ -55,7 +50,7 @@ export const OFFICIAL_CHANNELS = [
     platform: 'Instagram Resmi',
     handle: '@gethuk_take_tawangmangu',
     description:
-      'Lihat kabar dapur harian, varian ready stock, liputan pengiriman oleh-oleh, serta dokumentasi keseruan outing class sekolah.',
+      'Lihat kabar dapur harian, varian ready stock, ulasan pelanggan, liputan pengiriman oleh-oleh, serta dokumentasi keseruan outing class sekolah.',
     ctaLabel: 'Kunjungi Instagram Resmi',
   },
   {
