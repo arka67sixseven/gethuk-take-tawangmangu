@@ -1,110 +1,58 @@
 ---
-import { ArrowRight, Clock, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import ArtisanMedia from '@/components/ui/ArtisanMedia.astro';
-import KawungPattern from '@/components/ui/KawungPattern.astro';
+import TopoLines from '@/components/ui/TopoLines.astro';
+
+const ledger = [
+  { term: 'Bahan', fact: 'Singkong Jalak Towo dari lereng Lawu' },
+  { term: 'Cara olah', fact: 'Kukus kayu bakar, tumbuk manual' },
+  { term: 'Legalitas', fact: SITE_CONFIG.legality.badgeLabel },
+  { term: 'Jangkauan', fact: 'Nusantara hingga Hong Kong' },
+];
 ---
 
-<section id="beranda" class="relative overflow-hidden bg-cream pt-6 pb-10 sm:pt-8 sm:pb-12 md:pt-14 md:pb-20 lg:pt-18 lg:pb-24">
-  <!-- Subtle low-opacity Javanese kawung geometric motif -->
-  <KawungPattern class="absolute -top-8 -right-8 h-56 w-56 text-espresso opacity-[0.045] md:h-72 md:w-72 lg:h-96 lg:w-96" />
+<section id="beranda" class="relative">
+  <!-- Contours run up behind the transparent header -->
+  <TopoLines define class="absolute inset-x-0 -top-16 bottom-0 -z-1 h-[calc(100%+4rem)] w-full opacity-[0.045]" />
 
-  <div class="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left Editorial Thesis -->
-      <div class="animate-hero-reveal lg:col-span-6">
-        <div class="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 shadow-xs md:px-3.5 md:py-1.5">
-          <span class="h-2 w-2 rounded-full bg-lawu" aria-hidden="true"></span>
-          <span class="font-mono text-[11px] font-medium tracking-tight text-espresso md:text-xs">
-            {SITE_CONFIG.heroStamp}
-          </span>
-        </div>
+  <div class="shell pt-4 pb-8 md:pt-12 md:pb-16">
+    <p class="type-label text-balance text-bark">{SITE_CONFIG.provenance}</p>
 
-        <h1 class="mt-3.5 font-display text-[1.85rem] font-semibold leading-[1.12] tracking-tight text-espresso sm:text-4xl md:mt-5 md:text-5xl md:leading-[1.08] lg:text-[3.5rem]">
-          Hangatnya Gethuk Singkong <span class="italic text-amber-cta">Lereng Lawu</span>, Ditumbuk Manual.
-        </h1>
+    <h1 class="type-display mt-3 md:mt-4 lg:w-11/12">
+      Oleh-Oleh Gethuk Pulen Tanpa Pengawet, Tetap Lembut Sampai Rumah.
+    </h1>
 
-        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-bark md:mt-5 md:text-lg">
-          Oleh-oleh khas Tawangmangu dari <strong class="font-semibold text-espresso">Singkong Jalak Towo</strong> pilihan yang dikukus di atas tungku kayu bakar. Tersedia hangat di gerai maupun kemasan frozen siap kirim ke seluruh Nusantara hingga Hong Kong — sekaligus membuka pintu <strong class="font-semibold text-espresso">Wisata Edukasi</strong> untuk sekolah.
+    <div class="mt-4 grid grid-cols-1 gap-6 md:mt-10 md:gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-5 lg:pr-6 lg:pb-9">
+        <p class="type-body text-sm text-bark md:text-[15px]">
+          Sering kecewa beli oleh-oleh yang cepat basi atau mengeras di jalan? Gethuk Take diolah dari Singkong Jalak Towo pilihan yang dikukus kayu bakar dan ditumbuk manual—tersedia hangat siap santap maupun vacuum frozen untuk perjalanan jauh.
         </p>
 
-        <!-- Dual Business Pillar CTAs (compact side-by-side on mobile, preserved on desktop) -->
-        <div class="mt-5 grid grid-cols-2 gap-2.5 md:mt-8 md:flex md:flex-row md:items-center md:gap-3">
-          <a
-            href="#produk"
-            class="btn-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[10px] bg-amber-cta px-3.5 py-2.5 text-xs font-semibold text-white shadow-artisan-card hover:bg-amber-hover md:min-h-12 md:gap-2 md:px-6 md:py-3 md:text-sm"
-          >
-            <span>Pesan Oleh-Oleh</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" strokeWidth={2} aria-hidden="true" />
-          </a>
-          <a
-            href="#wisata-edukasi"
-            class="btn-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[10px] border border-lawu bg-paper px-3 py-2.5 text-xs font-semibold text-lawu hover:bg-lawu hover:text-white md:min-h-12 md:gap-2 md:px-6 md:py-3 md:text-sm"
-          >
-            <GraduationCap className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" strokeWidth={1.75} aria-hidden="true" />
-            <span class="md:hidden">Wisata Edukasi</span>
-            <span class="hidden md:inline">Reservasi Wisata Edukasi</span>
+        <div class="mt-4 flex flex-col gap-x-7 gap-y-2.5 sm:flex-row sm:items-center md:mt-6">
+          <a href="#produk" class="btn-primary btn-press">Pesan Oleh-Oleh</a>
+          <a href="#wisata-edukasi" class="link-line self-start sm:self-auto">
+            Reservasi Wisata Edukasi <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <!-- Verified Operating Meta (compact 2-col + full-width bar on mobile, 3-col on md+) -->
-        <dl class="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-hairline pt-4 md:mt-9 md:grid-cols-3 md:gap-3 md:pt-6">
-          <div class="flex items-start gap-2 md:gap-2.5">
-            <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-cta md:h-4 md:w-4" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <dt class="text-[10px] font-bold tracking-wider text-bark uppercase md:text-[11px]">Jam Buka</dt>
-              <dd class="mt-0.5 font-mono text-[11px] font-medium text-espresso tabular-nums md:text-xs">
-                {SITE_CONFIG.location.operatingHours}
-              </dd>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-2 md:gap-2.5">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lawu md:h-4 md:w-4" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <dt class="text-[10px] font-bold tracking-wider text-bark uppercase md:text-[11px]">Keamanan Pangan</dt>
-              <dd class="mt-0.5 text-[11px] font-semibold text-espresso md:text-xs">
-                {SITE_CONFIG.legality.badgeLabel}
-              </dd>
-            </div>
-          </div>
-
-          <div class="col-span-2 flex items-start gap-2 md:col-span-1 md:gap-2.5">
-            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lawu md:h-4 md:w-4" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <dt class="text-[10px] font-bold tracking-wider text-bark uppercase md:text-[11px]">Gerai Resmi</dt>
-              <dd class="mt-0.5 text-[11px] font-semibold text-espresso md:text-xs">
-                Ngunut RT 04/06, Tawangmangu
-              </dd>
-            </div>
-          </div>
-        </dl>
+        <p class="mt-2 text-[13px] text-bark md:mt-5">Siap Kirim Nusantara · BPOM RI MD &amp; P-IRT</p>
       </div>
 
-      <!-- Right Culinary Showcase -->
-      <div class="lg:col-span-6">
-        <div class="relative rounded-2xl border border-hairline bg-paper p-2 shadow-artisan-card md:p-3.5">
-          <ArtisanMedia
-            slotId="hero-main"
-            priority={true}
-            class="rounded-xl"
-          />
-
-          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-espresso px-3 py-2.5 text-cream md:mt-3 md:px-4 md:py-3">
-            <div>
-              <p class="font-display text-xs font-semibold text-cream md:text-sm">
-                9 Varian Gethuk &amp; 4 Camilan Tradisional
-              </p>
-              <p class="text-[11px] text-linen md:text-xs">
-                Klasik Pulen · Crispy Lumer · Vakum Frozen Siap Kirim
-              </p>
-            </div>
-            <span class="inline-flex items-center rounded-full bg-turmeric px-2.5 py-0.5 font-mono text-[10px] font-bold text-espresso md:px-3 md:py-1 md:text-xs">
-              Tanpa Pengawet
-            </span>
-          </div>
-        </div>
-      </div>
+      <figure class="lg:col-span-7">
+        <ArtisanMedia slotId="hero-main" priority={true} class="rounded-md" />
+        <figcaption class="mt-3 text-[13px] leading-snug text-bark">
+          Sajian harian: Gethuk Original, Gula Merah, Durian, Keju &amp; Cokelat
+        </figcaption>
+      </figure>
     </div>
+
+    <dl class="mt-6 grid grid-cols-2 gap-3 border-y border-espresso/10 py-4 md:mt-14 md:grid-cols-4 md:gap-0 md:divide-x md:divide-espresso/10 md:py-5">
+      {ledger.map((item) => (
+        <div class="md:px-6 md:first:pl-0">
+          <dt class="text-[13px] text-bark">{item.term}</dt>
+          <dd class="mt-1 text-sm leading-snug font-semibold md:text-[15px]">{item.fact}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

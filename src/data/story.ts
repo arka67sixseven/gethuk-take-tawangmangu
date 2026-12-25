@@ -1,82 +1,122 @@
 import type { MediaSlotId } from './media';
+import { SITE_CONFIG } from './siteConfig';
 
 export interface CraftStep {
   readonly stepNumber: string;
   readonly title: string;
-  readonly subtitle: string;
   readonly description: string;
+  readonly caption: string;
   readonly mediaId: MediaSlotId;
 }
 
 export const HERITAGE_STORY = {
-  eyebrow: 'Kisah & Warisan Rasa · Sejak 2016',
-  headline: 'Dari Resep Buyut di Lereng Lawu, Menjadi Buah Tangan Kebanggaan Tawangmangu',
+  headline: 'Resep buyut yang dihidupkan lagi oleh Edy Blangkon dan Tri Suharsi',
   lead:
-    'Berawal pada tahun 2016, Edy Susanto (Edy Blangkon) bersama Tri Suharsi menghidupkan kembali resep gethuk turun-temurun dari sang buyut — menjaga cara olah tradisional di tengah kemasan modern yang higienis.',
+    'Pada 2016, Edy Susanto (Edy Blangkon) bersama Tri Suharsi menghidupkan kembali resep gethuk turun-temurun dari sang buyut: cara olahnya tetap tradisional, kemasannya dibuat modern dan higienis.',
+  quote: 'Dikukus di atas kayu bakar, lalu ditumbuk selagi hangat. Kesabaran itulah yang membuat gethuk pulen.',
   paragraphs: [
-    'Kunci kelezatan Gethuk Take terletak pada bahan baku lokal yang tak tergantikan: Singkong Jalak Towo yang tumbuh di tanah vulkanik sejuk lereng Gunung Lawu. Varietas ini dikenal menghasilkan tekstur pulen lembut dan rasa manis alami yang bersih.',
-    'Di dapur Ngunut, Tawangmangu, setiap kukusan tetap dimasak di atas tungku kayu bakar lalu ditumbuk secara manual. Proses sabar inilah yang melahirkan aroma hangat dan kekenyalan otentik yang kini tak hanya dinikmati wisatawan lokal, melainkan telah dikirim ke berbagai kota di Indonesia hingga mencapai Hong Kong.',
+    'Bahan bakunya Singkong Jalak Towo, varietas yang tumbuh di tanah vulkanik sejuk lereng Gunung Lawu dan dikenal pulen dengan manis alami yang bersih.',
+    'Dari dapur di Ngunut, Tawangmangu, gethuk ini dinikmati wisatawan yang singgah, dikirim ke berbagai kota di Indonesia, dan pernah sampai ke Hong Kong.',
   ],
   foundersMediaId: 'story-founders' as MediaSlotId,
-  highlights: [
-    { label: 'Tahun Berdiri', value: '2016' },
-    { label: 'Bahan Utama', value: 'Singkong Jalak Towo' },
-    { label: 'Jangkauan Kirim', value: 'Nusantara – Hong Kong' },
+  milestones: [
+    { label: '2016', value: 'Dapur Pertama di Ngunut' },
+    { label: 'Kini', value: '13 Varian & Wisata Edukasi' },
   ],
 } as const;
 
 export const CRAFT_STEPS: readonly CraftStep[] = [
   {
     stepNumber: '01',
-    title: 'Panen Singkong Jalak Towo',
-    subtitle: 'Dipilih langsung dari petani lereng Gunung Lawu',
+    title: 'Singkong Jalak Towo',
     description:
-      'Hanya singkong segar dengan tingkat kematangan pas yang dipilih, dikupas bersih, dan dicuci dengan air pegunungan jernih sebelum masuk proses masak.',
+      'Singkong segar dengan tingkat kematangan pas dipilih dari petani lereng Gunung Lawu, dikupas bersih, lalu dicuci dengan air pegunungan sebelum masuk dapur.',
+    caption: 'Panen di kebun lereng Lawu',
     mediaId: 'craft-harvest',
   },
   {
     stepNumber: '02',
-    title: 'Kukus di Atas Kayu Bakar',
-    subtitle: 'Aroma asap hangat tradisional yang tak tergantikan',
+    title: 'Kukus Kayu Bakar',
     description:
-      'Singkong dikukus perlahan di dalam dandang tradisional di atas tungku kayu bakar agar matang merata sampai ke inti dan memunculkan harum alami singkong Lawu.',
+      'Singkong dikukus perlahan dalam dandang di atas tungku kayu bakar sampai matang merata ke inti dan harum alaminya keluar.',
+    caption: 'Dandang di atas tungku kayu bakar',
     mediaId: 'craft-steaming',
   },
   {
     stepNumber: '03',
-    title: 'Tumbuk Manual Warisan Buyut',
-    subtitle: 'Menjaga tekstur pulen, lembut, dan padat alami',
+    title: 'Tumbuk Manual Lumpang',
     description:
-      'Selagi hangat, singkong ditumbuk secara manual bersama gula dan bahan rasa pilihan untuk mendapatkan kekenyalan lembut yang berbeda dari gilingan mesin semata.',
+      'Selagi hangat, singkong ditumbuk manual di lumpang bersama gula dan bahan rasa pilihan. Teksturnya lembut dan padat, berbeda dari gilingan mesin.',
+    caption: 'Ditumbuk di lumpang selagi hangat',
     mediaId: 'craft-pounding',
   },
-  {
-    stepNumber: '04',
-    title: 'Kemas Higienis Siap Bawa & Kirim',
-    subtitle: 'Dus modern rapi serta opsi vakum frozen luar kota',
-    description:
-      'Gethuk dibentuk rapi, dikemas dalam dus higienis berlabel BPOM RI MD & P-IRT, atau divakum beku bagi pelanggan yang ingin mengirim oleh-oleh ke luar kota.',
-    mediaId: 'packaging-box',
-  },
+];
+
+export const PACKAGING_SPECS = [
+  { label: 'Kemasan', value: 'Dus retail oranye-emas, atau vakum frozen untuk luar kota' },
+  { label: 'Legalitas', value: SITE_CONFIG.legality.badgeLabel, note: SITE_CONFIG.legality.verificationNote },
+  { label: 'Jangkauan', value: 'Nusantara hingga Hong Kong' },
+  { label: 'Pengawet', value: '0%, tanpa pengawet' },
 ] as const;
 
-export const STORAGE_GUIDES = [
+export type JourneyModeId = 'langsung' | 'pulang' | 'ekspedisi' | 'jauh';
+
+const advice = (type: string, shelfLife: string, storage: string, reheat: string) => [
+  { label: 'Rekomendasi jenis', value: type },
+  { label: 'Estimasi daya tahan', value: shelfLife },
+  { label: 'Tips penyimpanan', value: storage },
+  { label: 'Cara menghangatkan', value: reheat },
+];
+
+/** Durations and reheating steps restate the product data and FAQ. */
+export const JOURNEY_MODES: ReadonlyArray<{
+  readonly id: JourneyModeId;
+  readonly label: string;
+  readonly hint: string;
+  readonly advice: ReturnType<typeof advice>;
+}> = [
   {
-    mode: 'Sajian Hangat / Suhu Ruang',
-    duration: '1 – 2 Hari',
-    bestFor: 'Dibawa pulang langsung wisatawan Tawangmangu atau disantap di perjalanan.',
-    tip: 'Simpan di tempat sejuk dan tidak terkena sinar matahari langsung.',
+    id: 'langsung',
+    label: 'Langsung Dinikmati',
+    hint: 'Di tempat, < 3 jam',
+    advice: advice(
+      'Hangat siap santap, semua varian',
+      'Paling nikmat saat masih hangat, hari itu juga.',
+      'Buka kemasan saat hendak disantap, agar taburan dan balutan crispy tetap renyah.',
+      'Tidak perlu. Nikmati bersama teh panas atau kopi.'
+    ),
   },
   {
-    mode: 'Simpan di Kulkas (Chiller)',
-    duration: '3 – 5 Hari',
-    bestFor: 'Stok camilan keluarga di rumah selama beberapa hari.',
-    tip: 'Tutup rapat dalam wadah; kukus 5 menit (Klasik) atau air fryer 4 menit (Crispy) sebelum disantap.',
+    id: 'pulang',
+    label: 'Bawa Pulang',
+    hint: 'Perjalanan darat, 3–8 jam',
+    advice: advice(
+      'Hangat siap santap, utamakan Gethuk Klasik',
+      '1–2 hari di suhu ruang sejuk. Durian, varian lumer, dan sebagian besar camilan 1 hari.',
+      'Taruh di tempat sejuk, jauh dari sinar matahari. Simpan di kulkas setibanya di rumah.',
+      'Klasik dikukus 5–7 menit agar pulen kembali. Crispy masuk air fryer sekitar 4 menit.'
+    ),
   },
   {
-    mode: 'Kemasan Vakum Frozen',
-    duration: 'Hingga 30 Hari',
-    bestFor: 'Pengiriman ekspedisi luar kota hingga buah tangan lintas pulau dan luar negeri.',
-    tip: 'Simpan di freezer -18°C. Diamkan 10–15 menit di suhu ruang sebelum digoreng atau dikukus.',
+    id: 'ekspedisi',
+    label: 'Kirim Luar Kota',
+    hint: 'Ekspedisi, 1–3 hari',
+    advice: advice(
+      'Vacuum Frozen',
+      'Hingga 30 hari di freezer. Pisang Crispy hingga 21 hari.',
+      'Pindahkan ke freezer begitu paket tiba. Pilihan ekspedisi dikonfirmasi lewat WhatsApp.',
+      'Diamkan 10–15 menit di suhu ruang. Kukus varian klasik, atau goreng varian crispy 3–4 menit.'
+    ),
   },
-] as const;
+  {
+    id: 'jauh',
+    label: 'Oleh-Oleh Jauh',
+    hint: 'Lintas pulau, luar negeri',
+    advice: advice(
+      'Vacuum Frozen, konsultasikan dulu lewat WhatsApp',
+      'Hingga 30 hari di freezer (Pisang Crispy 21 hari). Bahas lama perjalanan dengan tim.',
+      'Cek aturan bawaan makanan di negara tujuan, lalu masukkan ke freezer setibanya.',
+      'Diamkan 10–15 menit di suhu ruang. Klasik dikukus 5–7 menit, crispy masuk air fryer 180°C 8–10 menit.'
+    ),
+  },
+];

@@ -4,8 +4,8 @@
   "description": "Oleh-oleh Khas Tawangmangu dari Singkong Jalak Towo lereng Gunung Lawu & Wisata Edukasi Outing Class.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#D95D16",
-  "background_color": "#FAF6F0",
+  "theme_color": "#FBF8F3",
+  "background_color": "#FBF8F3",
   "icons": [
     {
       "src": "/icon-192.png",

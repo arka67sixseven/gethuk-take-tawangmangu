@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'Gethuk Take Tawangmangu',
   shortName: 'Gethuk Take',
   tagline: 'Oleh-oleh Khas Tawangmangu',
-  heroStamp: '1.200 mdpl · Lereng Lawu · Sejak 2016',
+  provenance: 'Gethuk Take Tawangmangu\u00a0· Lereng Lawu Sejak 2016',
   foundedYear: 2016,
   founders: 'Edy Susanto (Edy Blangkon) & Tri Suharsi',
   location: {
@@ -11,6 +11,8 @@ export const SITE_CONFIG = {
     fullAddress: 'Ngunut RT 04/06, Tawangmangu, Kabupaten Karanganyar, Jawa Tengah',
     operatingDays: 'Setiap Hari',
     operatingHours: '07.00 – 19.00 WIB',
+    openHour: 7,
+    closeHour: 19,
     hoursDisplay: 'Setiap Hari, 07.00 – 19.00 WIB',
   },
   contact: {
@@ -59,7 +61,7 @@ export const EXTERNAL_LINKS = {
 
 export const NAV_LINKS = [
   { href: '#produk', label: 'Produk' },
-  { href: '#kisah', label: 'Kisah Kami' },
+  { href: '#proses', label: 'Proses' },
   { href: '#wisata-edukasi', label: 'Wisata Edukasi' },
-  { href: '#lokasi', label: 'Lokasi & FAQ' },
+  { href: '#lokasi', label: 'Lokasi' },
 ] as const;

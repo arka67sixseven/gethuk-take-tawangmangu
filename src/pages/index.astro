@@ -2,12 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Navbar from '@/components/sections/Navbar.astro';
 import Hero from '@/components/sections/Hero.astro';
-import TrustStrip from '@/components/sections/TrustStrip.astro';
 import HeritageStory from '@/components/sections/HeritageStory.astro';
+import CraftSection from '@/components/sections/CraftSection.astro';
 import PackagingLegality from '@/components/sections/PackagingLegality.astro';
 import EduTourSection from '@/components/sections/EduTourSection.astro';
 import Testimonials from '@/components/sections/Testimonials.astro';
 import LocationFaq from '@/components/sections/LocationFaq.astro';
+import ClosingCta from '@/components/sections/ClosingCta.astro';
 import Footer from '@/components/sections/Footer.astro';
 import { CatalogIsland } from '@/components/interactive/CatalogIsland';
 import { ProductDetailModal } from '@/components/interactive/ProductDetailModal';
@@ -18,51 +19,34 @@ import { CartDrawer } from '@/components/interactive/CartDrawer';
   <Navbar />
 
   <main id="konten-utama">
-    <!-- Section 1: Hero -->
     <Hero />
 
-    <!-- Section 2: Verified Trust & Authenticity Strip -->
-    <TrustStrip />
-
-    <!-- Section 3: Signature Product Catalog (Pillar 1 + Interactive React Island) -->
-    <section id="produk" class="bg-cream py-10 md:py-16 lg:py-24">
-      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div class="mb-5 max-w-2xl md:mb-10">
-          <p class="text-[11px] font-bold tracking-[0.12em] text-amber-cta uppercase md:text-xs">
-            Pilar Pertama · Oleh-Oleh &amp; Katalog Produk
-          </p>
-          <h2 class="mt-1.5 font-display text-2xl font-semibold leading-tight text-espresso sm:text-3xl md:mt-2 md:text-4xl">
-            Pilih Varian Gethuk &amp; Camilan Khas Lereng Lawu
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-bark md:mt-3 md:text-base">
-            Mulai dari Gethuk Klasik yang lembut hangat, Crispy dengan isian lumer, kemasan vakum Frozen untuk kiriman luar kota, hingga camilan tradisional Cothot, Timus Ubi, dan Pisang.
+    <section id="produk" class="py-9 sm:py-12 md:py-20">
+      <div class="shell">
+        <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
+          <h2 class="type-h2 max-w-[18ch]">13 varian untuk dibawa pulang</h2>
+          <p class="max-w-[30ch] text-[15px] leading-relaxed text-bark md:text-right">
+            Dibuat segar setiap pagi tanpa pengawet. Semua varian tersedia frozen.
           </p>
         </div>
-
-        <CatalogIsland client:visible />
+        <div class="mt-5 md:mt-10">
+          <CatalogIsland client:visible />
+        </div>
       </div>
     </section>
 
-    <!-- Section 4: Heritage Story & 4-Step Craft Process -->
     <HeritageStory />
-
-    <!-- Section 5: Packaging, Legality & Storage Guide -->
+    <CraftSection />
     <PackagingLegality />
-
-    <!-- Section 6: Wisata Edukasi / Outing Class Sekolah (Pillar 2 + Validated Form Island) -->
     <EduTourSection />
-
-    <!-- Section 7: Honest Community Voices & Official Social Channels -->
     <Testimonials />
-
-    <!-- Section 8: FAQ Accordion & Visit Us -->
     <LocationFaq />
+    <ClosingCta />
   </main>
 
-  <!-- Section 9: Footer -->
   <Footer />
 
-  <!-- Root-Level Synchronized Interactive Overlays -->
+  <!-- Root-level overlays shared by every island through Nanostores -->
   <ProductDetailModal client:idle />
   <CartDrawer client:load />
 </BaseLayout>

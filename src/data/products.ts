@@ -1,6 +1,7 @@
 import type { MediaSlotId } from './media';
 
-export type ProductCategory = 'semua' | 'klasik' | 'crispy' | 'frozen' | 'camilan';
+export type ProductCategory = 'klasik' | 'crispy' | 'frozen' | 'camilan';
+export type CatalogTab = 'semua' | 'klasik' | 'modern' | 'camilan';
 
 export interface ProductShelfLife {
   readonly roomTemp: string;
@@ -12,7 +13,7 @@ export interface Product {
   readonly id: string;
   readonly name: string;
   readonly shortSubtitle: string;
-  readonly categories: readonly Exclude<ProductCategory, 'semua'>[];
+  readonly categories: readonly ProductCategory[];
   readonly primaryCategoryLabel: string;
   /**
    * Indicative retail price in IDR (editable placeholder).
@@ -29,17 +30,12 @@ export interface Product {
   readonly shippableFrozen: boolean;
 }
 
-export const PRODUCT_CATEGORIES: ReadonlyArray<{
-  readonly id: ProductCategory;
-  readonly label: string;
-  readonly shortHint: string;
-}> = [
-  { id: 'semua', label: 'Semua Varian', shortHint: '13 pilihan oleh-oleh' },
-  { id: 'klasik', label: 'Gethuk Klasik', shortHint: 'Pulen & hangat khas Lawu' },
-  { id: 'crispy', label: 'Gethuk Crispy', shortHint: 'Renyah di luar, lembut di dalam' },
-  { id: 'frozen', label: 'Gethuk Frozen', shortHint: 'Vakum beku siap kirim luar kota' },
-  { id: 'camilan', label: 'Camilan Tradisional', shortHint: 'Cothot, Timus & Pisang' },
-] as const;
+export const CATALOG_TABS: ReadonlyArray<{ readonly id: CatalogTab; readonly label: string }> = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'klasik', label: 'Gethuk Klasik' },
+  { id: 'modern', label: 'Gethuk Modern' },
+  { id: 'camilan', label: 'Camilan Hangat' },
+];
 
 export const PRODUCTS: readonly Product[] = [
   {
@@ -360,3 +356,30 @@ export const PRODUCT_MAP: ReadonlyMap<string, Product> = new Map(
 export function getProductById(productId: string): Product | undefined {
   return PRODUCT_MAP.get(productId);
 }
+
+/** Product categories overlap; every product belongs to exactly one shopper-facing tab. */
+export function getCatalogTab(product: Product): Exclude<CatalogTab, 'semua'> {
+  if (product.categories.includes('camilan')) return 'camilan';
+  return product.categories.includes('crispy') ? 'modern' : 'klasik';
+}
+
+export const BUNDLES = [
+  {
+    id: 'klasik',
+    name: 'Paket Klasik',
+    contents: 'Original, Gula Merah, Jahe',
+    productIds: ['gethuk-original', 'gethuk-gula-merah', 'gethuk-jahe'],
+  },
+  {
+    id: 'lumer',
+    name: 'Paket Lumer Favorit',
+    contents: 'Keju Melt, Cokelat Lumer, Durian',
+    productIds: ['gethuk-keju-melt', 'gethuk-cokelat-lumer', 'gethuk-durian'],
+  },
+  {
+    id: 'gorengan',
+    name: 'Paket Gorengan Hangat',
+    contents: 'Cothot, Timus Ubi, Pisang Crispy',
+    productIds: ['camilan-cothot', 'camilan-timus-ubi', 'camilan-pisang-crispy'],
+  },
+] as const;

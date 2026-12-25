@@ -10,6 +10,8 @@ export default defineConfig({
   },
   integrations: [react()],
   vite: {
+    // Small page scripts would be inlined otherwise, which the strict CSP rejects.
+    build: { assetsInlineLimit: 0 },
     plugins: [tailwindcss()],
   },
 });

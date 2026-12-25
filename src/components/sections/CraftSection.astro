@@ -1,0 +1,14 @@
+---
+import { CraftStage } from '@/components/interactive/CraftStage';
+import TopoLines from '@/components/ui/TopoLines.astro';
+---
+
+<section id="proses" class="dark-surface relative isolate overflow-hidden bg-lawu py-9 text-cream sm:py-12 md:py-20">
+  <TopoLines class="absolute inset-0 -z-1 h-full w-full opacity-[0.07]" />
+  <div class="shell">
+    <h2 class="type-h2 max-w-[18ch]">Tiga tahap yang tidak kami percepat</h2>
+    <div class="mt-5 md:mt-10">
+      <CraftStage client:visible />
+    </div>
+  </div>
+</section>

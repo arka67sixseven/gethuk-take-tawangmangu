@@ -9,6 +9,7 @@ import { getVisitDateBounds } from './format';
 
 const PERSON_NAME_RE = /^[\p{L}\s.'-]+$/u;
 const INSTITUTION_NAME_RE = /^[\p{L}\p{N}\s.,'()&/-]+$/u;
+const PHONE_RE = /^\+?[\d\s().-]+$/;
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isValidFutureVisitDate(dateStr: string, referenceDate: Date = new Date()): boolean {
@@ -63,26 +64,39 @@ export const OrderBuilderSchema = z
       }),
     fulfillmentMode: FulfillmentModeSchema,
     customerName: z
-      .string({ error: 'Masukkan nama pemesan.' })
-      .refine((raw) => !containsSuspiciousMarkup(raw), {
-        message: 'Nama pemesan mengandung karakter yang tidak diizinkan.',
-      })
-      .transform((v) => sanitizeUserText(v, 60))
-      .refine((v) => v.length >= 2 && v.length <= 60, {
-        message: 'Masukkan nama pemesan (2–60 huruf).',
-      })
-      .refine((v) => PERSON_NAME_RE.test(v), {
-        message:
-          'Nama pemesan hanya boleh memuat huruf, spasi, titik, apostrof, atau tanda hubung.',
-      }),
-    deliveryArea: z
       .string()
       .optional()
       .default('')
       .refine((raw) => !containsSuspiciousMarkup(raw), {
-        message: 'Area pengiriman mengandung karakter yang tidak diizinkan.',
+        message: 'Nama pemesan mengandung karakter yang tidak diizinkan.',
       })
-      .transform((v) => sanitizeUserText(v, 80)),
+      .transform((v) => sanitizeUserText(v, 60))
+      .refine((v) => v === '' || v.length >= 2, {
+        message: 'Masukkan nama pemesan (2–60 huruf).',
+      })
+      .refine((v) => v === '' || PERSON_NAME_RE.test(v), {
+        message:
+          'Nama pemesan hanya boleh memuat huruf, spasi, titik, apostrof, atau tanda hubung.',
+      }),
+    customerPhone: z
+      .string()
+      .optional()
+      .default('')
+      .transform((v) => sanitizeUserText(v, 24))
+      .refine((v) => v === '' || (PHONE_RE.test(v) && /^\d{9,15}$/.test(v.replace(/\D/g, ''))), {
+        message: 'Masukkan nomor WhatsApp yang benar (9–15 angka).',
+      }),
+    address: z
+      .string()
+      .optional()
+      .default('')
+      .refine((raw) => !containsSuspiciousMarkup(raw), {
+        message: 'Alamat mengandung karakter yang tidak diizinkan.',
+      })
+      .transform((v) => sanitizeUserText(v, 160))
+      .refine((v) => !containsUrlLikePattern(v), {
+        message: 'Alamat tidak boleh memuat tautan.',
+      }),
     notes: z
       .string()
       .optional()
@@ -95,22 +109,9 @@ export const OrderBuilderSchema = z
         message: 'Catatan tidak boleh memuat tautan atau URL.',
       }),
   })
-  .superRefine((data, ctx) => {
-    if (data.fulfillmentMode === 'frozen-delivery') {
-      if (data.deliveryArea.length < 3 || data.deliveryArea.length > 80) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['deliveryArea'],
-          message: 'Masukkan kota atau kecamatan tujuan pengiriman (3–80 karakter).',
-        });
-      } else if (containsUrlLikePattern(data.deliveryArea)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['deliveryArea'],
-          message: 'Area pengiriman tidak boleh memuat tautan.',
-        });
-      }
-    }
+  .refine((data) => data.fulfillmentMode === 'pickup' || data.address.length >= 3, {
+    path: ['address'],
+    message: 'Masukkan alamat atau kota tujuan pengiriman (3–160 karakter).',
   });
 
 export const EduGroupTypeSchema = z.enum(['tk-paud', 'sd-mi', 'smp-sma', 'komunitas-umum'], {

@@ -1,76 +1,22 @@
 ---
-import { CheckCircle2, Sprout } from 'lucide-react';
 import { EDU_TOUR_CONTENT } from '@/data/eduTour';
-import ArtisanMedia from '@/components/ui/ArtisanMedia.astro';
+import { EduGallery } from '@/components/interactive/EduGallery';
 import { EduTourForm } from '@/components/interactive/EduTourForm';
 ---
 
-<section id="wisata-edukasi" class="border-t border-hairline bg-sand py-10 md:py-16 lg:py-24">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 items-start gap-7 md:gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left: Program Story & Gallery -->
-      <div class="lg:col-span-6">
-        <p class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.12em] text-lawu uppercase md:text-xs">
-          <Sprout className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>{EDU_TOUR_CONTENT.eyebrow}</span>
-        </p>
+<section id="wisata-edukasi" class="bg-sand py-9 sm:py-12 md:py-20">
+  <div class="shell">
+    <div class="flex flex-col gap-3 md:gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
+      <h2 class="type-h2 max-w-[20ch]">{EDU_TOUR_CONTENT.headline}</h2>
+      <p class="type-body text-bark lg:max-w-[48ch]">{EDU_TOUR_CONTENT.lead}</p>
+    </div>
 
-        <h2 class="mt-1.5 font-display text-2xl font-semibold leading-tight text-espresso sm:text-3xl md:mt-2.5 md:text-4xl">
-          {EDU_TOUR_CONTENT.headline}
-        </h2>
+    <div class="mt-5 md:mt-10" data-reveal>
+      <EduGallery client:visible />
+    </div>
 
-        <p class="mt-2.5 text-sm leading-relaxed text-bark md:mt-4 md:text-base">
-          {EDU_TOUR_CONTENT.lead}
-        </p>
-
-        <!-- Audience Tags (single-row scroll on mobile, wrapped on md+) -->
-        <ul class="no-scrollbar -mx-4 mt-4 flex flex-nowrap gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:mt-5 md:flex-wrap md:gap-2 md:overflow-visible md:px-0 md:pb-0">
-          {EDU_TOUR_CONTENT.audienceChips.map((chip) => (
-            <li class="inline-flex shrink-0 items-center rounded-full border border-lawu/30 bg-paper px-3 py-1 text-[11px] font-semibold text-lawu md:text-xs">
-              {chip}
-            </li>
-          ))}
-        </ul>
-
-        <!-- Activity Breakdown (horizontal snap-scroll on mobile, stacked cards on md+) -->
-        <div class="mt-4 md:mt-6">
-          <p aria-hidden="true" class="mb-2 font-mono text-[11px] font-medium text-bark md:hidden">
-            Kegiatan peserta · Geser untuk melihat →
-          </p>
-          <ul class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:block md:space-y-3.5 md:overflow-visible md:px-0 md:pb-0">
-            {EDU_TOUR_CONTENT.activities.map((activity) => (
-              <li class="flex w-[78vw] max-w-[288px] shrink-0 snap-start items-start gap-2.5 rounded-xl border border-hairline bg-paper p-3.5 md:w-auto md:max-w-none md:gap-3 md:p-4">
-                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-lawu md:h-5 md:w-5" strokeWidth={1.75} aria-hidden="true" />
-                <div>
-                  <h3 class="font-display text-sm font-semibold text-espresso md:text-base">
-                    {activity.title}
-                  </h3>
-                  <p class="mt-1 text-xs leading-relaxed text-bark md:text-sm">
-                    {activity.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <!-- 3-Slot Gallery (horizontal snap-scroll on mobile, 3-col grid on md+) -->
-        <div class="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 md:pb-0">
-          {EDU_TOUR_CONTENT.gallery.map((item) => (
-            <div class="w-[62vw] max-w-[220px] shrink-0 snap-start overflow-hidden rounded-xl border border-hairline bg-paper p-1.5 shadow-xs md:w-auto md:max-w-none">
-              <ArtisanMedia slotId={item.mediaId} compactBadge={true} class="rounded-lg" />
-              <p class="px-1.5 pt-1.5 pb-1 text-center text-[11px] font-semibold text-espresso md:pt-2 md:text-xs">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Right: Validated Outing Class Booking Island -->
-      <div class="lg:sticky lg:top-24 lg:col-span-6">
-        <EduTourForm client:idle />
-      </div>
+    <div class="mt-7 border-t border-espresso/10 pt-7 md:mt-16 md:pt-14">
+      <EduTourForm client:idle />
     </div>
   </div>
 </section>

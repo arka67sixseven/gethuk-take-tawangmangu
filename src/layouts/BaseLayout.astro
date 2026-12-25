@@ -1,8 +1,6 @@
 ---
-import '@fontsource/fraunces/500.css';
 import '@fontsource/fraunces/600.css';
 import '@fontsource/fraunces/700.css';
-import '@fontsource/fraunces/600-italic.css';
 import '@fontsource/plus-jakarta-sans/400.css';
 import '@fontsource/plus-jakarta-sans/500.css';
 import '@fontsource/plus-jakarta-sans/600.css';
@@ -74,7 +72,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#D95D16" />
+    <meta name="theme-color" content="#FBF8F3" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Complete Cross-Platform Favicon & PWA Icon Suite -->
@@ -106,13 +104,16 @@ const jsonLd = {
     <!-- Structured Data (non-executable JSON-LD, escaped against </script> breakout) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
-  <body class="min-h-screen bg-cream text-espresso antialiased selection:bg-turmeric/40 selection:text-espresso">
+  <body class="min-h-screen text-espresso antialiased selection:bg-turmeric/40 selection:text-espresso">
     <a
       href="#konten-utama"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[10px] focus:bg-espresso focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-espresso focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream"
     >
       Langsung ke konten utama
     </a>
     <slot />
+    <script>
+      import '@/scripts/page';
+    </script>
   </body>
 </html>

@@ -6,6 +6,7 @@ import {
   EduBookingSchema,
   OrderBuilderSchema,
   type EduBookingInput,
+  type EduGroupType,
   type OrderBuilderInput,
 } from './validation';
 
@@ -58,7 +59,7 @@ export function buildOrderWhatsAppResult(input: OrderBuilderInput): OrderWhatsAp
     };
   }
 
-  const { items, fulfillmentMode, customerName, deliveryArea, notes } = parsed.data;
+  const { items, fulfillmentMode, customerName, customerPhone, address, notes } = parsed.data;
   const lineEntries: string[] = [];
   let grandTotal = 0;
 
@@ -77,15 +78,18 @@ export function buildOrderWhatsAppResult(input: OrderBuilderInput): OrderWhatsAp
   }
 
   const fulfillmentLabel =
-    fulfillmentMode === 'pickup'
-      ? 'Ambil Langsung di Gerai Tawangmangu'
-      : `Kirim Frozen Luar Kota (${deliveryArea})`;
+    fulfillmentMode === 'pickup' ? 'Ambil Langsung di Gerai Tawangmangu' : 'Kirim Frozen Luar Kota';
+
+  const buyerLines = [
+    customerName && `- Nama: ${customerName}`,
+    customerPhone && `- No. WA: ${customerPhone}`,
+    address && `- Alamat: ${address}`,
+  ].filter(Boolean);
 
   const composeMessage = (noteText: string): string => {
     const lines = [
       'Halo Tim Gethuk Take Tawangmangu, saya ingin memesan oleh-oleh:',
       '',
-      `Nama Pemesan: ${customerName}`,
       `Metode: ${fulfillmentLabel}`,
       '',
       'Rincian Pesanan:',
@@ -102,6 +106,8 @@ export function buildOrderWhatsAppResult(input: OrderBuilderInput): OrderWhatsAp
       '',
       'Mohon informasi ketersediaan stok, konfirmasi harga terkini, dan langkah selanjutnya. Terima kasih.'
     );
+
+    if (buyerLines.length > 0) lines.push('', 'Data Pemesan:', ...buyerLines);
 
     return lines.join('\n');
   };
@@ -140,6 +146,38 @@ const GROUP_TYPE_LABEL_MAP: Readonly<Record<string, string>> = Object.fromEntrie
   EDU_TOUR_CONTENT.groupTypeOptions.map((opt) => [opt.value, opt.label])
 );
 
+/** Single source of the reservation text: the live preview and the sent link both use it. */
+export function composeEduMessage(fields: {
+  readonly picName: string;
+  readonly institutionName: string;
+  readonly groupType: EduGroupType;
+  readonly participantCount: number | string;
+  readonly visitDate: string;
+  readonly notes: string;
+}): string {
+  const blank = '…';
+  const lines = [
+    'Halo Tim Gethuk Take Tawangmangu, kami ingin menanyakan jadwal & reservasi Wisata Edukasi / Outing Class:',
+    '',
+    `Nama PIC: ${fields.picName || blank}`,
+    `Sekolah / Instansi: ${fields.institutionName || blank}`,
+    `Kategori Rombongan: ${GROUP_TYPE_LABEL_MAP[fields.groupType] ?? fields.groupType}`,
+    `Perkiraan Peserta: ${fields.participantCount || blank} orang`,
+    `Rencana Tanggal Kunjungan: ${fields.visitDate ? formatIndonesianDate(fields.visitDate) : blank}`,
+  ];
+
+  if (fields.notes.length > 0) {
+    lines.push(`Catatan Tambahan: ${fields.notes}`);
+  }
+
+  lines.push(
+    '',
+    'Mohon informasi ketersediaan jadwal, rincian paket kegiatan, dan biaya per peserta. Terima kasih.'
+  );
+
+  return lines.join('\n');
+}
+
 export function buildEduWhatsAppResult(input: EduBookingInput): EduWhatsAppResult {
   const parsed = EduBookingSchema.safeParse(input);
   if (!parsed.success) {
@@ -157,30 +195,7 @@ export function buildEduWhatsAppResult(input: EduBookingInput): EduWhatsAppResul
     };
   }
 
-  const { picName, institutionName, groupType, participantCount, visitDate, notes } = parsed.data;
-  const groupLabel = GROUP_TYPE_LABEL_MAP[groupType] ?? groupType;
-  const formattedDate = formatIndonesianDate(visitDate);
-
-  const lines = [
-    'Halo Tim Gethuk Take Tawangmangu, kami ingin menanyakan jadwal & reservasi Wisata Edukasi / Outing Class:',
-    '',
-    `Nama PIC: ${picName}`,
-    `Sekolah / Instansi: ${institutionName}`,
-    `Kategori Rombongan: ${groupLabel}`,
-    `Perkiraan Peserta: ${participantCount} orang`,
-    `Rencana Tanggal Kunjungan: ${formattedDate}`,
-  ];
-
-  if (notes.length > 0) {
-    lines.push(`Catatan Tambahan: ${notes}`);
-  }
-
-  lines.push(
-    '',
-    'Mohon informasi ketersediaan jadwal, rincian paket kegiatan, dan biaya per peserta. Terima kasih.'
-  );
-
-  const message = lines.join('\n');
+  const message = composeEduMessage(parsed.data);
   const url = buildLockedWaUrl(message);
 
   if (url.length > MAX_WHATSAPP_URL_LENGTH) {

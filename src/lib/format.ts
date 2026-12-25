@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from '@/data/siteConfig';
+
 const idrFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
   currency: 'IDR',
@@ -51,4 +53,19 @@ export function formatIndonesianDate(isoDate: string): string {
   const date = new Date(Date.UTC(year, month - 1, day));
   if (Number.isNaN(date.getTime())) return isoDate;
   return dateFormatter.format(date);
+}
+
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+/** Asia/Jakarta is UTC+7 all year, so a fixed offset is exact. */
+export function getStoreStatus(now: Date): { readonly isOpen: boolean; readonly label: string } {
+  const { openHour, closeHour } = SITE_CONFIG.location;
+  const hour = new Date(now.getTime() + WIB_OFFSET_MS).getUTCHours();
+  const clock = (h: number) => `${String(h).padStart(2, '0')}.00 WIB`;
+
+  if (hour >= openHour && hour < closeHour) {
+    return { isOpen: true, label: `Buka Sekarang · Tutup ${clock(closeHour)}` };
+  }
+  const day = hour < openHour ? 'Hari Ini' : 'Besok';
+  return { isOpen: false, label: `Tutup · Buka ${day} ${clock(openHour)}` };
 }

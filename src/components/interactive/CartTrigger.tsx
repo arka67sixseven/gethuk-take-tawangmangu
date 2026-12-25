@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 import { useStore } from '@nanostores/react';
-import { ShoppingBag } from 'lucide-react';
-import {
-  $cartTotalCount,
-  hydrateCartFromSession,
-  openCartDrawer,
-} from '@/lib/cartStore';
+import { useCartBump } from './useCartBump';
+import { $cartTotalCount, hydrateCartFromSession, openCartDrawer } from '@/lib/cartStore';
 
 export function CartTrigger() {
   const totalCount = useStore($cartTotalCount);
@@ -13,20 +9,23 @@ export function CartTrigger() {
   useEffect(() => {
     hydrateCartFromSession();
   }, []);
+  const bump = useCartBump();
 
   return (
     <button
       type="button"
       onClick={openCartDrawer}
       aria-label={`Buka Keranjang Oleh-Oleh, saat ini berisi ${totalCount} produk`}
-      className="btn-press inline-flex min-h-11 items-center gap-2.5 rounded-[10px] bg-amber-cta px-3.5 py-2 text-sm font-semibold text-white hover:bg-amber-hover"
+      className="btn-press inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold hover:text-amber-hover"
     >
-      <ShoppingBag className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span className="hidden sm:inline">Keranjang</span>
+      <span>Keranjang</span>
       <span
+        {...bump}
         aria-live="polite"
         aria-atomic="true"
-        className="inline-flex min-w-6 items-center justify-center rounded-full bg-cream px-1.5 py-0.5 font-mono text-xs font-semibold text-espresso tabular-nums"
+        className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums ${
+          totalCount > 0 ? 'bg-amber-cta text-espresso' : 'bg-sand text-bark'
+        }`}
       >
         {totalCount}
         <span className="sr-only"> item di keranjang</span>
